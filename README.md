@@ -13,12 +13,13 @@ The gate is one UTF-8 text of 1–159 characters at
 ## The text
 
 > 3:04 PM. It's me, your mug. Empty since the 10 AM standup,
-> I'm now just a ceramic paperweight with dreams. Refill me
-> before I start attending meetings.
+> I'm a ceramic paperweight with dreams, zero agenda.
+> Refill me before I start attending meetings.
 
 Four beats: the mug watching the clock past 3, five hours of
-neglect since standup, the paperweight-with-dreams image, and
-the closing threat — refill me, or I escalate to meetings.
+neglect since standup, the paperweight-with-dreams image
+("zero agenda" sets up the punchline), and the closing
+threat — refill me, or I escalate to meetings.
 
 ## Run
 

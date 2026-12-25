@@ -15,8 +15,9 @@ How the line was built:
   since the 10 AM standup. Five hours of abandonment in six
   words, no exposition needed.
 - The image carries the joke: a ceramic paperweight with
-  dreams. It is specific, visual, and exactly what an empty
-  mug on a desk has become.
+  dreams, zero agenda. It is specific, visual, and exactly
+  what an empty mug on a desk has become — and "agenda"
+  quietly sets up the meetings threat that follows.
 - Close on a threat that is pure office: attending meetings.
   Nobody wants that, least of all the mug, and it turns a
   plea into a negotiation — refill me, or I escalate.
@@ -33,8 +34,8 @@ import sys
 
 TEXT = (
     "3:04 PM. It's me, your mug. Empty since the 10 AM standup, "
-    "I'm now just a ceramic paperweight with dreams. Refill me "
-    "before I start attending meetings."
+    "I'm a ceramic paperweight with dreams, zero agenda. "
+    "Refill me before I start attending meetings."
 )
 
 LIMIT = 159
@@ -49,13 +50,20 @@ def audit(text):
     problems = []
     if not (1 <= len(text) <= LIMIT):
         problems.append(f"length {len(text)} outside 1..{LIMIT}")
-    if "\n" in text or text != text.strip():
+    if "\n" in text or text != text.strip() or "  " in text:
         problems.append("must be one clean text-message line")
+    if not text.endswith("."):
+        problems.append("must land on a final period, not trail off")
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        problems.append("must be valid UTF-8")
     beats = {
         "the 3 PM timestamp": "3:04 PM" in text,
         "the mug speaking": "your mug" in text,
         "how long it has waited": "standup" in text,
         "the specific image": "paperweight" in text,
+        "the agenda setup": "zero agenda" in text,
         "the refill plea": "Refill me" in text,
         "the closing threat": "meetings" in text,
     }
